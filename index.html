@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bith Finance | Minimalist Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-mode">
+
+    <div id="auth-container" class="auth-wrapper">
+        <div class="auth-box" id="auth-box">
+            
+            <div class="auth-overlay" id="auth-overlay">
+                <div class="overlay-panel overlay-left">
+                    <h2>¿Ya tienes una cuenta?</h2>
+                    <p>Para mantenerte conectado con tus finanzas, inicia sesión aquí.</p>
+                    <button class="btn-ghost to-login-trigger">Inicia Sesión</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h2>¡Crea tu portafolio!</h2>
+                    <p>Comienza a gestionar tus ingresos y gastos de forma minimalista y profesional.</p>
+                    <button class="btn-ghost to-register-trigger">Regístrate</button>
+                </div>
+            </div>
+
+            <div class="form-container sign-in-container">
+                <form id="login-form">
+                    <h2>Iniciar Sesión</h2>
+                    <div class="input-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                    
+                    <p class="mobile-toggle">¿No tienes cuenta? <a href="#" class="to-register-trigger">Regístrate</a></p>
+                </form>
+            </div>
+
+            <div class="form-container sign-up-container">
+                <form id="register-form">
+                    <h2>Crear Cuenta</h2>
+                    <div class="input-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="register-password">Contraseña</label>
+                        <input type="password" id="register-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Registrarse</button>
+                    
+                    <p class="mobile-toggle">¿Ya tienes cuenta? <a href="#" class="to-login-trigger">Inicia Sesión</a></p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        
+        <header class="top-bar">
+            <div class="logo">bith<span>finance</span></div>
+            <button id="logout-btn" class="btn-secondary">Salir</button>
+        </header>
+
+        <main class="content-viewport">
+            
+            <section id="sec-home" class="sub-view">
+                <div class="balance-card">
+                    <p class="label">Balance Disponible</p>
+                    <h1 id="total-balance">$0.00</h1>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="financeChart"></canvas>
+                </div>
+            </section>
+
+            <section id="sec-income" class="sub-view hidden">
+                <h2>Agregar Ingreso</h2>
+                <form id="form-income" class="finance-form">
+                    <div class="input-group">
+                        <label for="inc-amount">Monto</label>
+                        <input type="number" id="inc-amount" step="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label for="inc-category">Categoría destino</label>
+                        <select id="inc-category">
+                            <option value="General">General</option>
+                            <option value="Ahorros">Ahorros</option>
+                            <option value="Inversiones">Inversiones</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">+ Registrar Ingreso</button>
+                </form>
+            </section>
+
+            <section id="sec-fixed" class="sub-view hidden">
+                <h2>Gasto Fijo</h2>
+                <form id="form-fixed" class="finance-form">
+                    <div class="input-group">
+                        <label for="fix-name">Concepto / Nombre</label>
+                        <input type="text" id="fix-name" required placeholder="Ej. Arriendo, Netflix">
+                    </div>
+                    <div class="row">
+                        <div class="input-group match-width">
+                            <label for="fix-type">Tipo de Valor</label>
+                            <select id="fix-type">
+                                <option value="value">Valor Absoluto ($)</option>
+                                <option value="percentage">Porcentaje (%)</option>
+                            </select>
+                        </div>
+                        <div class="input-group match-width">
+                            <label for="fix-amount">Valor / %</label>
+                            <input type="number" id="fix-amount" step="0.01" required placeholder="0">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="fix-target">¿Dónde aplicar el descuento?</label>
+                        <select id="fix-target">
+                            <option value="always">Descontar siempre (Balance General)</option>
+                            <option value="General">Categoría: General</option>
+                            <option value="Ahorros">Categoría: Ahorros</option>
+                            <option value="Inversiones">Categoría: Inversiones</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">+ Configurar Gasto Fijo</button>
+                </form>
+            </section>
+
+            <section id="sec-natural" class="sub-view hidden">
+                <h2>Gasto Natural / Variable</h2>
+                <form id="form-natural" class="finance-form">
+                    <div class="input-group">
+                        <label for="nat-reason">Motivo / Descripción</label>
+                        <input type="text" id="nat-reason" required placeholder="Ej. Almuerzo, Uber">
+                    </div>
+                    <div class="input-group">
+                        <label for="nat-amount">Monto</label>
+                        <input type="number" id="nat-amount" step="0.01" required placeholder="0.00">
+                    </div>
+                    <button type="submit" class="btn-primary">- Registrar Gasto</button>
+                </form>
+            </section>
+
+        </main>
+
+        <nav class="hotbar">
+            <button class="nav-btn active" data-target="sec-home">
+                <span class="icon">📊</span><span class="text">Inicio</span>
+            </button>
+            <button class="nav-btn" data-target="sec-income">
+                <span class="icon">💰</span><span class="text">Ingresos</span>
+            </button>
+            <button class="nav-btn" data-target="sec-fixed">
+                <span class="icon">📌</span><span class="text">Fijos</span>
+            </button>
+            <button class="nav-btn" data-target="sec-natural">
+                <span class="icon">💸</span><span class="text">Gastos</span>
+            </button>
+        </nav>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
